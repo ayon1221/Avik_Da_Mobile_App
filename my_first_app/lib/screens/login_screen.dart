@@ -61,13 +61,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: EdgeInsets.only(
                   bottom: 0.0,
                   left: 0.0,
-                  top: 15.0,
+                  top: 90.0,
                   right: 0.0,
                 ),
                 child: Center(
                   child: Container(
-                    width: 250.0,
-                    height: 250.0,
+                    width: 400.0,
+                    height: 400.0,
                     decoration: BoxDecoration(
                       /*borderRadius: BorderRadius.only(
                         bottomLeft: Radius.circular(50.0),

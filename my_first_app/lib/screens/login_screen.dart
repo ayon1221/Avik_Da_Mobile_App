@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter/gestures.dart'; // 👈 এটা add করতে হবে
+import './registration_screen.dart'; // 👈 তোমার project অনুযায়ী path দাও
+
 class LoginScreen extends StatefulWidget {
   //const LoginScreen({Key? key}) : super(key:key);
   @override
@@ -8,23 +11,22 @@ class LoginScreen extends StatefulWidget {
   }
 }
 
-
-
 class _LoginScreenState extends State<LoginScreen> {
   //---------------- Variable Declare ----------------
-    bool _obscureText = true; // Default: password hide
-    String _errorEmailMessage = ''; // initially empty
-    String _errorPasswordMessage = '';
-    final TextEditingController _EmailIdController = new TextEditingController();
-    final TextEditingController _PasswordController = new TextEditingController();
-    //---------------- Function Creation ----------------
-    void _LoginFuncton(){
-      _validateEmailInput();
-      _validatePasswordInput();
-      print("Email Id Is :  $_EmailIdController");
-      print("Password Is : $_PasswordController");
-    }
-    void _validateEmailInput() {
+  bool _obscureText = true; // Default: password hide
+  String _errorEmailMessage = ''; // initially empty
+  String _errorPasswordMessage = '';
+  final TextEditingController _EmailIdController = new TextEditingController();
+  final TextEditingController _PasswordController = new TextEditingController();
+  //---------------- Function Creation ----------------
+  void _LoginFuncton() {
+    _validateEmailInput();
+    _validatePasswordInput();
+    print("Email Id Is :  $_EmailIdController");
+    print("Password Is : $_PasswordController");
+  }
+
+  void _validateEmailInput() {
     setState(() {
       if (_EmailIdController.text.trim().isEmpty) {
         _errorEmailMessage = 'Please enter your email id';
@@ -34,6 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
     });
   }
+
   void _validatePasswordInput() {
     setState(() {
       if (_PasswordController.text.trim().isEmpty) {
@@ -44,6 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -61,13 +65,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: EdgeInsets.only(
                   bottom: 0.0,
                   left: 0.0,
-                  top: 90.0,
+                  top: 60.0,
                   right: 0.0,
                 ),
                 child: Center(
                   child: Container(
-                    width: 400.0,
-                    height: 400.0,
+                    width: 370.0,
+                    height: 370.0,
                     decoration: BoxDecoration(
                       /*borderRadius: BorderRadius.only(
                         bottomLeft: Radius.circular(50.0),
@@ -92,13 +96,19 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(left: 10.0),
-                    child: Icon(Icons.login, size: 28, color: Colors.black87,),
+                    //child: Icon(Icons.add, size: 28, color: Colors.black87,),
+                    child: Image.asset(
+                      'assets/images/PlusIcon.png',
+                      width: 30.0,
+                      height: 30.0,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'Login',
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 20.0,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
                     ),
@@ -111,13 +121,20 @@ class _LoginScreenState extends State<LoginScreen> {
               Padding(
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),
                 child: TextField(
+                  onChanged: (value) {
+                    setState(() {
+                      if (value.trim().isNotEmpty) {
+                        _errorEmailMessage =
+                            ''; // Clear message if input is valid
+                      }
+                    });
+                  },
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300),
                   controller: _EmailIdController,
                   decoration: InputDecoration(
                     labelText: 'Email',
                     //Label style when NOT focused
-                    labelStyle: TextStyle(
-                      color: Color(0xFF2E7D32),
-                    ),
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32)),
                     //Label style when focused
                     floatingLabelStyle: TextStyle(
                       color: Color(0xFF2E7D32),
@@ -127,32 +144,36 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(10.0),
                       borderSide: BorderSide(
                         color: Color.fromARGB(255, 44, 97, 47),
-                        width: 2.0,
+                        width: 1.0,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.0),
                       borderSide: BorderSide(
                         color: const Color(0xFF2E7D32),
-                        width: 2.0,
+                        width: 1.0,
                       ),
                     ),
                     suffixIcon: Padding(
-                      padding: EdgeInsets.only(right: 20.0,),
-                      child: Icon(Icons.email, size: 30.0, color: const Color(0xFF2E7D32),),
+                      padding: EdgeInsets.only(right: 20.0),
+                      child: Icon(
+                        Icons.email,
+                        size: 25.0,
+                        color: const Color(0xFF2E7D32),
+                      ),
                     ),
                   ),
                   keyboardType: TextInputType.emailAddress,
                 ),
               ),
               if (_errorEmailMessage.isNotEmpty)
-              Padding(
-                padding: EdgeInsets.only(left: 10.0,),
+                Padding(
+                  padding: EdgeInsets.only(left: 10.0),
                   child: Text(
-                  _errorEmailMessage,
-                  style: TextStyle(color: Colors.red),
-                ), 
-              ),
+                    _errorEmailMessage,
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
               const SizedBox(height: 20),
 
               //---------------- Password TextField ----------------
@@ -160,14 +181,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),
                 child: TextField(
                   controller: _PasswordController,
+                  onChanged: (value) {
+                    setState(() {
+                      if (value.trim().isNotEmpty) {
+                        _errorPasswordMessage =
+                            ''; // Clear message if input is valid
+                      }
+                    });
+                  },
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300),
                   //obscureText: true,
                   obscureText: _obscureText, // আগের false/true বাদ দিয়ে এটা দিন
                   decoration: InputDecoration(
                     labelText: 'Password',
                     //Label style when NOT focused
-                    labelStyle: TextStyle(
-                      color: Color(0xFF2E7D32),
-                    ),
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32)),
                     //Label style when focused
                     floatingLabelStyle: TextStyle(
                       color: const Color(0xFF2E7D32),
@@ -177,27 +205,27 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(10.0),
                       borderSide: BorderSide(
                         color: const Color(0xFF2E7D32),
-                        width: 2.0,
+                        width: 1.0,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(
                         color: const Color(0xFF2E7D32),
-                        width: 2.0,
+                        width: 1.0,
                       ),
                     ),
                     suffixIcon: Padding(
                       padding: EdgeInsets.only(right: 10.0),
                       child: IconButton(
-                        onPressed: (){
+                        onPressed: () {
                           print("Ram Ram");
                           setState(() {
                             _obscureText = !_obscureText; // 👁️ টগল করছে
                           });
                         },
-                        icon:Icon(
-                          //Icons.visibility_off, 
+                        icon: Icon(
+                          //Icons.visibility_off,
                           /*
                           if (_obscureText) {
                               iconData = Icons.visibility;
@@ -217,8 +245,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           IconData icon = condition ? Icons.visibility : Icons.visibility_off;
                           print(icon); // এটি console এ icon এর constant মান print করবে
                           */
-                          _obscureText ? Icons.visibility : Icons.visibility_off,
-                          size: 30.0, 
+                          _obscureText
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                          size: 25.0,
                           color: const Color(0xFF2E7D32),
                         ),
                       ),
@@ -226,14 +256,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              if(_errorPasswordMessage.isNotEmpty)
-              Padding(
-                padding: EdgeInsets.only(left: 10.0),
-                child: Text(
-                  _errorPasswordMessage,
-                  style: TextStyle(color: Colors.red),
+              if (_errorPasswordMessage.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.only(left: 10.0),
+                  child: Text(
+                    _errorPasswordMessage,
+                    style: TextStyle(color: Colors.red),
+                  ),
                 ),
-              ),
               const SizedBox(height: 30),
 
               //---------------- Login Button ----------------
@@ -243,12 +273,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _LoginFuncton,
-                    child: Text('Login 1'),
+                    child: Text('Login'),
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.symmetric(vertical: 20),
-                      backgroundColor:Color(0xFF2E7D32),
+                      backgroundColor: Color(0xFF2E7D32),
                       foregroundColor: Colors.white,
-                      textStyle: TextStyle(fontSize: 16),
+                      textStyle: TextStyle(
+                        fontSize: 18.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
                     ),
                   ),
                 ),
@@ -261,14 +297,32 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: RichText(
                   text: TextSpan(
                     text: "Don't have an account? ",
-                    style: TextStyle(color: Colors.black87),
+                    style: TextStyle(color: Colors.black87, fontSize: 14.0),
                     children: [
                       TextSpan(
                         text: 'Register',
                         style: TextStyle(
                           color: Color(0xFF2E7D32),
                           fontWeight: FontWeight.bold,
+                          fontSize: 14.0,
                         ),
+                        recognizer: TapGestureRecognizer()
+                        /*
+                        //Or, It Is "cascade operator"
+                        var recognizer = TapGestureRecognizer();
+                        recognizer.onTap = () { ... };
+                        */
+                          ..onTap = () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                //builder: (context) => RegistrationScreen(),
+                                  builder: (context){
+                                    return RegistrationScreen();
+                                  },
+                              ),
+                            );
+                          },
                       ),
                     ],
                   ),

@@ -16,22 +16,22 @@ class _LoginScreenState extends State<RegistrationScreen> {
   bool _obscureText = true; // Default: password hide
 
   String _errorPasswordMessage = ''; // initially empty
-  List<String> _items = ["Male", "Female", "Other"];
-  String _selectedValue = "Male"; // default value
-  final TextEditingController _PasswordController = new TextEditingController();
+  List<String> _items = ["Designer", "Developer", "Full Stack Developer"];
+  String _selectedValue = "Designer"; // default value
+  final TextEditingController _FullNameController = new TextEditingController();
   //---------------- Function Creation ----------------
   void _LoginFuncton() {
     _validatePasswordInput();
-    print("Password Is : $_PasswordController");
+    print("Password Is : $_FullNameController");
   }
 
   void _validatePasswordInput() {
     setState(() {
-      if (_PasswordController.text.trim().isEmpty) {
+      if (_FullNameController.text.trim().isEmpty) {
         _errorPasswordMessage = 'Please enter your password';
       } else {
         _errorPasswordMessage = ''; // Clear message if input is valid
-        print("Input value: ${_PasswordController.text}");
+        print("Input value: ${_FullNameController.text}");
       }
     });
   }
@@ -42,6 +42,7 @@ class _LoginScreenState extends State<RegistrationScreen> {
       // App background
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
         child: Padding(
           //padding: const EdgeInsets.only(bottom: 50.0, left: 50.0, top: 50.0, right: 50.0),
           padding: const EdgeInsets.all(20.0),
@@ -103,21 +104,42 @@ class _LoginScreenState extends State<RegistrationScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 30.0),
 
-              //---------------- Email TextField ----------------
+              //---------------- Profession TextField ----------------
               Padding(
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),
                 child: DropdownButtonFormField<String>(
-                  value: _selectedValue, // ডিফল্ট ভ্যালু
+                  initialValue: _selectedValue, // ডিফল্ট ভ্যালু
                   decoration: InputDecoration(
                     labelText: "Select Gender",
-                    border: OutlineInputBorder(
+                    //Label style when NOT focused
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32)),
+                    //Label style when focused
+                    floatingLabelStyle: TextStyle(
+                      color: const Color(0xFF2E7D32),
+                      fontWeight: FontWeight.bold,
+                    ),
+                    /*border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.0),
                     ),
                     contentPadding: EdgeInsets.symmetric(
                       vertical: 12,
                       horizontal: 10,
+                    ),*/
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: const Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: const Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
                     ),
                   ),
                   items: _items.map((item) {
@@ -133,14 +155,13 @@ class _LoginScreenState extends State<RegistrationScreen> {
                   },
                 ),
               ),
-
-              const SizedBox(height: 20),
-
-              //---------------- Password TextField ----------------
+              const SizedBox(height: 20.0),
+              //---------------- Full Name TextField ----------------
               Padding(
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),
                 child: TextField(
-                  controller: _PasswordController,
+                  controller: _FullNameController,
+                  keyboardType: TextInputType.name,
                   onChanged: (value) {
                     setState(() {
                       if (value.trim().isNotEmpty) {
@@ -151,9 +172,9 @@ class _LoginScreenState extends State<RegistrationScreen> {
                   },
                   style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300),
                   //obscureText: true,
-                  obscureText: _obscureText, // আগের false/true বাদ দিয়ে এটা দিন
+                  //obscureText: _obscureText, // আগের false/true বাদ দিয়ে এটা দিন
                   decoration: InputDecoration(
-                    labelText: 'Password',
+                    labelText: 'Full Name',
                     //Label style when NOT focused
                     labelStyle: TextStyle(color: Color(0xFF2E7D32)),
                     //Label style when focused
@@ -175,13 +196,115 @@ class _LoginScreenState extends State<RegistrationScreen> {
                         width: 1.0,
                       ),
                     ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 20.0),
+              //---------------- Email TextField ----------------
+              Padding(
+                padding: EdgeInsets.only(left: 10.0, right: 10.0),
+                child: TextField(
+                  keyboardType: TextInputType.emailAddress,
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300,),
+                  decoration: InputDecoration(
+                    labelText: "Email",
+                    //Label style when NOT focused
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32)),
+                    //Label style when focused
+                    floatingLabelStyle: TextStyle(
+                      color: Color(0xFF2E7D32),
+                      fontWeight: FontWeight.bold,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: const Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 20.0),
+              //---------------- Phone No TextField ----------------
+              Padding(
+                padding: EdgeInsets.only(left: 10.0, right: 10.0),
+                child: TextField(
+                  keyboardType: TextInputType.phone,
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300,),
+                  decoration: InputDecoration(
+                    labelText: "Phone No",
+                    //Label style when NOT focused
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32),),
+                    //Label style when focused
+                    floatingLabelStyle: TextStyle(
+                      color: Color(0xFF2E7D32),
+                      fontWeight: FontWeight.bold,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20.0),
+              //---------------- Password TextField ----------------
+              Padding(
+                padding: EdgeInsets.only(left: 10.0, right: 10.0,),
+                child: TextField(
+                  //obscureText: true,
+                  obscureText: _obscureText, // আগের false/true বাদ দিয়ে এটা দিন
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300,),
+                  decoration: InputDecoration(
+                    labelText: "Password",
+                    //Label style when NOT focused
+                    labelStyle: TextStyle(
+                      color: Color(0xFF2E7D32),
+                    ),
+                    //Label style when focused
+                    floatingLabelStyle: TextStyle(
+                      color: Color(0xFF2E7D32),
+                      fontWeight: FontWeight.bold,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
                     suffixIcon: Padding(
-                      padding: EdgeInsets.only(right: 10.0),
+                      padding: EdgeInsets.only(right: 10.0,),
                       child: IconButton(
-                        onPressed: () {
+                        onPressed: (){
                           print("Ram Ram");
-                          setState(() {
-                            _obscureText = !_obscureText; // 👁️ টগল করছে
+                          setState((){
+
                           });
                         },
                         icon: Icon(
@@ -205,9 +328,7 @@ class _LoginScreenState extends State<RegistrationScreen> {
                           IconData icon = condition ? Icons.visibility : Icons.visibility_off;
                           print(icon); // এটি console এ icon এর constant মান print করবে
                           */
-                          _obscureText
-                              ? Icons.visibility
-                              : Icons.visibility_off,
+                          Icons.visibility,
                           size: 25.0,
                           color: const Color(0xFF2E7D32),
                         ),
@@ -216,6 +337,7 @@ class _LoginScreenState extends State<RegistrationScreen> {
                   ),
                 ),
               ),
+              SizedBox(height: 20.0,),
               if (_errorPasswordMessage.isNotEmpty)
                 Padding(
                   padding: EdgeInsets.only(left: 10.0),
@@ -224,8 +346,94 @@ class _LoginScreenState extends State<RegistrationScreen> {
                     style: TextStyle(color: Colors.red),
                   ),
                 ),
-              const SizedBox(height: 30),
-
+              //const SizedBox(height: 20),
+              //---------------- Registration No ----------------
+              Padding(
+                padding: EdgeInsets.only(left: 10.0, right: 10.0, ),
+                child: TextField(
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300,),
+                  decoration: InputDecoration(
+                    labelText: "Registration No.",
+                    //Label style when NOT focused
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32),),
+                    //Label style when focused
+                    floatingLabelStyle: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2E7D32),),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              //---------------- Employee Name ----------------
+              Padding(
+                padding: EdgeInsets.only(left: 10.0, right: 10.0),
+                child: TextField(
+                  keyboardType: TextInputType.name,
+                  style: TextStyle(fontSize: 16.0, color: Color(0xFF2E7D32),),
+                  decoration: InputDecoration(
+                    labelText: "Employee Name",
+                    //Label style when NOT focused
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32),),
+                    //Label style when focused
+                    floatingLabelStyle: TextStyle(fontWeight: FontWeight.bold, color: const Color(0xFF2E7D32),),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0,),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 20.0),
+              //---------------- Work Experience ----------------
+              Padding(
+                padding: EdgeInsets.only(left: 10.0, right: 10.0,),
+                child: TextField(
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w300,),
+                  decoration: InputDecoration(
+                    labelText: "Work Experience",
+                    //Label style when NOT focused
+                    labelStyle: TextStyle(color: Color(0xFF2E7D32),),
+                    //Label style when focused
+                    floatingLabelStyle: TextStyle(
+                      color: Color(0xFF2E7D32),
+                      fontWeight: FontWeight.w300,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(color: Color(0xFF2E7D32), width: 1.0,),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Color(0xFF2E7D32),
+                        width: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               //---------------- Registration Button ----------------
               Padding(
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),

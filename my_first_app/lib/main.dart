@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'app.dart';
+import './config/theme.dart';
 
 void main() {
   runApp(MyApp());

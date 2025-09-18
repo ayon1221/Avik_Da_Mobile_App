@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter/gestures.dart'; // 👈 এটা add করতে হবে
-import './login_screen.dart'; // 👈 তোমার project অনুযায়ী path দাও
+//import './login_screen.dart'; // 👈 তোমার project অনুযায়ী path দাও
+import '../login/login_screen.dart'; // 👈 তোমার project অনুযায়ী path দাও
 
 class RegistrationScreen extends StatefulWidget {
   //const LoginScreen({Key? key}) : super(key:key);
@@ -112,7 +113,7 @@ class _LoginScreenState extends State<RegistrationScreen> {
                 child: DropdownButtonFormField<String>(
                   initialValue: _selectedValue, // ডিফল্ট ভ্যালু
                   decoration: InputDecoration(
-                    labelText: "Select Gender",
+                    labelText: "Select Profession",
                     //Label style when NOT focused
                     labelStyle: TextStyle(color: Color(0xFF2E7D32)),
                     //Label style when focused
@@ -304,7 +305,7 @@ class _LoginScreenState extends State<RegistrationScreen> {
                         onPressed: (){
                           print("Ram Ram");
                           setState((){
-
+                            _obscureText = !_obscureText;
                           });
                         },
                         icon: Icon(
@@ -328,7 +329,8 @@ class _LoginScreenState extends State<RegistrationScreen> {
                           IconData icon = condition ? Icons.visibility : Icons.visibility_off;
                           print(icon); // এটি console এ icon এর constant মান print করবে
                           */
-                          Icons.visibility,
+                          //Icons.visibility,
+                          _obscureText ? Icons.visibility : Icons.visibility_off, 
                           size: 25.0,
                           color: const Color(0xFF2E7D32),
                         ),
@@ -346,7 +348,6 @@ class _LoginScreenState extends State<RegistrationScreen> {
                     style: TextStyle(color: Colors.red),
                   ),
                 ),
-              //const SizedBox(height: 20),
               //---------------- Registration No ----------------
               Padding(
                 padding: EdgeInsets.only(left: 10.0, right: 10.0, ),
@@ -434,6 +435,7 @@ class _LoginScreenState extends State<RegistrationScreen> {
                   ),
                 ),
               ),
+              SizedBox(height: 20.0),
               //---------------- Registration Button ----------------
               Padding(
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),

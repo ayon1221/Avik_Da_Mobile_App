@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter/gestures.dart'; // 👈 এটা add করতে হবে
-import './registration_screen.dart'; // 👈 তোমার project অনুযায়ী path দাও
+//import './registration_screen.dart'; // 👈 তোমার project অনুযায়ী path দাও
+import '../registration/registration_screen.dart';
+import '../../home/home_screen.dart';
+
+
+
 
 class LoginScreen extends StatefulWidget {
   //const LoginScreen({Key? key}) : super(key:key);
@@ -24,6 +29,27 @@ class _LoginScreenState extends State<LoginScreen> {
     _validatePasswordInput();
     print("Email Id Is :  $_EmailIdController");
     print("Password Is : $_PasswordController");
+
+  String email = _EmailIdController.text.trim();
+  String password = _PasswordController.text.trim();
+  if (email == "1" && password == "1")
+  {
+    // সফল login হলে HomeScreen এ redirect করবে
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => HomeScreen()),
+    );
+  }
+  else
+  {
+    // ভুল হলে SnackBar দেখাও
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Invalid Email or Password")),
+    );
+  }
+
+
+
   }
 
   void _validateEmailInput() {

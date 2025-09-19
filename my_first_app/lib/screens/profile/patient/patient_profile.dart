@@ -97,7 +97,7 @@ class _PatientDashboardScreenState extends State<PatientDashboardScreen> {
   }
 
   List<Widget> _rankButtons(double fontSize) {
-    final ranks = ['Rank 1', 'Rank 2', 'Rank 3'];
+    /*final ranks = ['Rank 1', 'Rank 2', 'Rank 3'];
     return ranks.map((r) {
       final bool selected = _selectedRank == r;
       return GestureDetector(
@@ -123,7 +123,55 @@ class _PatientDashboardScreenState extends State<PatientDashboardScreen> {
           ),
         ),
       );
-    }).toList();
+    }).toList();*/
+
+
+
+    final ranks = [
+      'Rank 1',
+      Image.asset('assets/images/bothArrowImage.png', width: 25, height: 25),
+      'Rank 2',
+      Image.asset('assets/images/bothArrowImage.png', width: 25, height: 25),
+      'Rank 3',
+    ];
+
+    return ranks.map((item) {
+    if (item is String) {
+      final bool selected = _selectedRank == item;
+      return GestureDetector(
+        onTap: () {
+          setState(() {
+            _selectedRank = item;
+          });
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 18),
+          margin: const EdgeInsets.only(right: 10),
+          decoration: BoxDecoration(
+            color: selected ? const Color(0xFF2E7D32) : Colors.grey.shade400,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            item,
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+              fontSize: fontSize,
+            ),
+          ),
+        ),
+      );
+    } else if (item is Widget) {
+      // যদি এটা image হয়
+      return item;
+    } else {
+      return const SizedBox();
+    }
+  }).toList();
+
+
+
+  
   }
 
   @override

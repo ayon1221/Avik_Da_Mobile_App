@@ -11,8 +11,8 @@ class RegistrationScreen extends StatefulWidget {
 class _RegistrationScreenState extends State<RegistrationScreen> {
   bool _obscureText = true;
   String _errorPasswordMessage = '';
-  List<String> _items = ["Designer", "Developer", "Full Stack Developer"];
-  String _selectedValue = "Designer";
+  List<String> _items = ["Admin", "Doctor", "Technologist", "Nursing Stuff"];
+  String _selectedValue = "Admin";
 
   // Controllers
   final TextEditingController fullNameController = TextEditingController();
@@ -25,6 +25,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   void _submitForm() {
     print("===== Registration Form Data =====");
+    print("Profession: $_selectedValue");
     print("Full Name: ${fullNameController.text}");
     print("Email: ${emailController.text}");
     print("Phone: ${phoneController.text}");
@@ -32,7 +33,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     print("Registration No: ${registrationNoController.text}");
     print("Employee Name: ${employeeNameController.text}");
     print("Work Experience: ${workExpController.text}");
-    print("Profession: $_selectedValue");
     print("=================================");
   }
 
@@ -93,7 +93,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                   // ---------------- Profession ----------------
                   DropdownButtonFormField<String>(
-                    value: _selectedValue,
+                    //value: _selectedValue,
+                    initialValue: _selectedValue,   // ✅ Use initialValue instead of value
                     decoration: InputDecoration(
                       labelText: "Select Profession",
                       labelStyle: const TextStyle(color: Color(0xFF2E7D32)),
@@ -123,6 +124,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       );
                     }).toList(),
                     onChanged: (newValue) {
+                      print("On Change Function Call");
                       setState(() {
                         _selectedValue = newValue!;
                       });

@@ -67,10 +67,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
+      body: GestureDetector(
+        onTap: (){
+          return FocusScope.of(context).unfocus();
+        },
+        child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(), // 👈 no scroll
+            //physics: const NeverScrollableScrollPhysics(), // 👈 no scroll
+            physics: const BouncingScrollPhysics(), // 👈 iOS-style scroll
             child: Padding(
               padding: EdgeInsets.all(screenWidth * 0.05),
               child: Column(
@@ -304,6 +309,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

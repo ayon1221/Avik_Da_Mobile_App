@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../profile/patient/patient_profile.dart';
+import '../profile/doctor/doctor_profile.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -61,12 +62,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Greeting text
                   Expanded(
-                    child: Text(
-                      "Hi, Avik Bandhopadhyay",
-                      style: TextStyle(
-                        fontSize: screenWidth * 0.045,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.green.shade800,
+                    child: GestureDetector(
+                      onTap: () {
+                        print("Jai Shree Ram");
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => DoctorProfile(),
+                          ),
+                        );
+                      },
+                      child: Text(
+                        "Hi, Avik Bandhopadhyay",
+                        style: TextStyle(
+                          fontSize: screenWidth * 0.045,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.green.shade800,
+                        ),
                       ),
                     ),
                   ),
